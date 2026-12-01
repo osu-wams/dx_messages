@@ -7,7 +7,12 @@ services:
     parent: logger.channel_base
     arguments: ["dx_messages"]
 
-  Drupal\dx_messages\DashboardMessages: {}
+  Drupal\dx_messages\DashboardMessages:
+    calls:
+      - [setLogger, ["@logger.channel.dx_messages"]]
+
+  Drupal\dx_messages\Hook\DxMessagesCronHooks: {}
+  Drupal\dx_messages\Hook\DxMessagesFormHooks: {}
 
   Drupal\dx_messages\EventSubscriber\DxMessagesWorkflowSubscriber:
     tags:

@@ -39,7 +39,7 @@ class DashboardMessages implements LoggerAwareInterface {
   /**
    * Get the count of the number of users the message will be sent to.
    */
-  public function getAudienceCount() {}
+  public function getAudienceCount(): void {}
 
   /**
    * Get the status of an MCM Message.
@@ -50,7 +50,7 @@ class DashboardMessages implements LoggerAwareInterface {
    * @return string|bool
    *   The status or false.
    */
-  public function getMessageStatus(string $messageId) {
+  public function getMessageStatus(string $messageId): string|bool {
     $config = $this->configFactory->get('dx_messages.settings');
     $messageApiKey = $config->get('dx_api_key');
     $messageApiEndpoint = $config->get('dx_api_messages_endpoint');
@@ -87,7 +87,7 @@ class DashboardMessages implements LoggerAwareInterface {
    * @return string|bool
    *   A string with either CANCELED or SENT or FALSE.
    */
-  public function sendCancelMessage(string $messageId) {
+  public function sendCancelMessage(string $messageId): string|false {
     $config = $this->configFactory->get('dx_messages.settings');
     $messageApiKey = $config->get('dx_api_key');
     $messageApiEndpoint = $config->get('dx_api_messages_endpoint');
@@ -134,7 +134,7 @@ class DashboardMessages implements LoggerAwareInterface {
    * @return string|bool
    *   The Message ID from the response or FALSE.
    */
-  public function sendMessage(ContentEntityInterface $entity) {
+  public function sendMessage(ContentEntityInterface $entity): string|bool {
     global $base_url;
     $config = $this->configFactory->get('dx_messages.settings');
     $messagesCreateApiEndpoint = $config->get('dx_api_create_endpoint');

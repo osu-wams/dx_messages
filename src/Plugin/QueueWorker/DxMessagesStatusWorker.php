@@ -66,7 +66,7 @@ class DxMessagesStatusWorker extends QueueWorkerBase implements ContainerFactory
       $plugin_id,
       $plugin_definition,
       $container->get('entity_type.manager'),
-      $container->get('dx_messages.dashboard_messages')
+      $container->get(DashboardMessages::class)
     );
   }
 

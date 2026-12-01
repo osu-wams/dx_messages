@@ -38,7 +38,7 @@
         "drupol/phpcsfixer-configs-drupal": "^2.2",
         "friendsofphp/php-cs-fixer": "^3.95",
         "squizlabs/php_codesniffer": "^4.0",
-        "vincentlanglet/twig-cs-fixer": "^4.1"
+        "vincentlanglet/twig-cs-fixer": "^4.2"
     },
     "config": {
         "sort-packages": true,
